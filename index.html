@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Resume Builder Pro</h1>
+      <p>Create stunning professional resumes in minutes</p>
+    </div>
+
+    <div class="main-content">
+      <div class="sidebar">
+        <div class="template-selector">
+          <h3>Choose Template</h3>
+          <div class="template-grid">
+            <div class="template-option active" data-template="modern">Modern</div>
+            <div class="template-option" data-template="classic">Classic</div>
+            <div class="template-option" data-template="creative">Creative</div>
+            <div class="template-option" data-template="minimal">Minimal</div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Personal Information</h3>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="fullName" placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label>Professional Title</label>
+            <input type="text" id="title" placeholder="Software Engineer">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="location" placeholder="New York, NY">
+          </div>
+          <div class="form-group">
+            <label>LinkedIn</label>
+            <input type="text" id="linkedin" placeholder="linkedin.com/in/johndoe">
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Professional Summary</h3>
+          <div class="form-group">
+            <textarea id="summary"
+              placeholder="Brief professional summary highlighting your key skills and experience..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Experience</h3>
+          <div id="experienceContainer">
+            <div class="experience-entry">
+              <div class="form-group">
+                <label>Job Title</label>
+                <input type="text" class="exp-title" placeholder="Senior Software Engineer">
+              </div>
+              <div class="form-group">
+                <label>Company</label>
+                <input type="text" class="exp-company" placeholder="Tech Corp">
+              </div>
+              <div class="form-group">
+                <label>Duration</label>
+                <input type="text" class="exp-duration" placeholder="Jan 2020 - Present">
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <textarea class="exp-description" placeholder="Key responsibilities and achievements..."></textarea>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="add-btn" onclick="addExperience()">Add Experience</button>
+        </div>
+
+        <div class="form-section">
+          <h3>Education</h3>
+          <div id="educationContainer">
+            <div class="education-entry">
+              <div class="form-group">
+                <label>Degree</label>
+                <input type="text" class="edu-degree" placeholder="Bachelor of Science in Computer Science">
+              </div>
+              <div class="form-group">
+                <label>Institution</label>
+                <input type="text" class="edu-institution" placeholder="University of Technology">
+              </div>
+              <div class="form-group">
+                <label>Year</label>
+                <input type="text" class="edu-year" placeholder="2016 - 2020">
+              </div>
+            </div>
+          </div>
+          <button type="button" class="add-btn" onclick="addEducation()">Add Education</button>
+        </div>
+
+        <div class="form-section">
+          <h3>Skills</h3>
+          <div class="form-group">
+            <label>Skills (comma-separated)</label>
+            <textarea id="skills" placeholder="JavaScript, Python, React, Node.js, SQL, Git"></textarea>
+          </div>
+        </div>
+
+        <button type="button" class="download-btn" onclick="downloadResume()">Download Resume</button>
+      </div>
+
+      <div class="preview-area">
+        <div class="resume-preview template-modern" id="resumePreview">
+          <div class="resume-header">
+            <h1 id="previewName">Your Name</h1>
+            <p id="previewTitle">Your Professional Title</p>
+            <div class="contact-info">
+              <span class="contact-item" id="previewEmail">email@example.com</span>
+              <span class="contact-item" id="previewPhone">+1 (555) 123-4567</span>
+              <span class="contact-item" id="previewLocation">City, State</span>
+              <span class="contact-item" id="previewLinkedIn">LinkedIn Profile</span>
+            </div>
+          </div>
+
+          <div class="resume-section" id="summarySection">
+            <h2>Professional Summary</h2>
+            <p id="previewSummary">Your professional summary will appear here...</p>
+          </div>
+
+          <div class="resume-section" id="experienceSection">
+            <h2>Experience</h2>
+            <div id="previewExperience">
+              <!-- Experience items will be populated here -->
+            </div>
+          </div>
+
+          <div class="resume-section" id="educationSection">
+            <h2>Education</h2>
+            <div id="previewEducation">
+              <!-- Education items will be populated here -->
+            </div>
+          </div>
+
+          <div class="resume-section" id="skillsSection">
+            <h2>Skills</h2>
+            <div class="skills-list" id="previewSkills">
+              <!-- Skills will be populated here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
